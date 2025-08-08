@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+    <div class="container">
+        <h1 class="text-center mb-4">
+            Todo List
+        </h1>
+
+        <a href="{% url 'add_todo' %}" class="btn btn-primary mb-3">
+            Add Task
+        </a>
+
+        <ul class="list-group">
+            {% for todo_item in todo_items %}
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <h5><strong>{{ todo_item.title }}</strong></h5>
+                            <p>{{ todo_item.description }}</p>
+                            {% if todo_item.completed %}
+                                <span class="badge bg-success">Completed</span>
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <a href="{% url 'complete_todo' todo_item.id %}" class="btn btn-success btn-sm">Complete</a>
+                            <a href="{% url 'delete_todo' todo_item.id %}" class="btn btn-danger btn-sm">Delete</a>
+                        </div>
+
+                    </div>
+
+                    {% if todo_item.steps %}
+                        <ul class="mt-2">
+                            {% for step in todo_item.steps %}
+                                <li>{{ step }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+{% endblock content %}
